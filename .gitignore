@@ -1,0 +1,84 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Java/Maven
+banking-app/target/
+banking-app/*.iml
+banking-app/.classpath
+banking-app/.project
+banking-app/.settings/
+banking-app/bin/
+
+# Package files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# ADK session data
+.adk/
+**/.adk/
+
+# Agent outputs
+output/
+results/
+*.json.bak
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

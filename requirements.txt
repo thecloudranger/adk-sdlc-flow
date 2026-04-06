@@ -1,0 +1,30 @@
+# Google Agent Development Kit
+google-adk>=1.28.0
+
+# Vertex AI / HuggingFace backend (only needed when LLM_BACKEND=vertex_hf)
+litellm>=1.40.0
+
+# GitHub API
+PyGithub>=2.1.1
+
+# YAML configuration
+PyYAML>=6.0.1
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Code generation and parsing
+Jinja2>=3.1.2
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Logging
+colorlog>=6.7.0
+
+# Type hints
+typing-extensions>=4.8.0

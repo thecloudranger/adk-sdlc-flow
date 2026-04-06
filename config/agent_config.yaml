@@ -1,0 +1,41 @@
+# Agent Configuration
+
+# Workflow Settings
+max_issues_per_run: 3
+code_style: spring  # Options: google, spring, custom
+test_coverage_threshold: 80
+auto_commit: true
+auto_push: true
+require_passing_tests: true
+
+# Git Settings
+feature_branch_prefix: "feature/"
+main_branch: "main"
+commit_author: "ADK Agents <agents@example.com>"
+
+# Code Generation Settings
+java_package: "com.example.banking"
+spring_boot_version: "3.2.0"
+java_version: "17"
+
+# AI Model Settings
+model_name: "gemini-2.0-flash-exp"
+temperature: 0.7
+max_tokens: 8192
+
+# Agent Behavior
+enable_ai_enhancement: true
+enable_complexity_estimation: true
+enable_test_generation: true
+enable_code_review: false  # Future feature
+
+# Testing Settings
+test_framework: "junit5"
+run_tests_before_commit: true
+generate_coverage_report: false
+
+# Logging
+log_level: "INFO"
+verbose_output: true
+save_logs: true
+log_directory: "./logs"

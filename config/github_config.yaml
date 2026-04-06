@@ -1,0 +1,68 @@
+# GitHub Configuration
+
+# Default Labels for Issues
+default_labels:
+  - "automated"
+  - "adk-generated"
+
+# Issue Template Settings
+issue_template: null  # Path to custom template, or null for default
+default_assignees: []  # List of GitHub usernames
+
+# Label Definitions
+labels:
+  priority:
+    high:
+      color: "D73A4A"
+      description: "High priority issue"
+    medium:
+      color: "FFA500"
+      description: "Medium priority issue"
+    low:
+      color: "0E8A16"
+      description: "Low priority issue"
+
+  feature:
+    account-management:
+      color: "1D76DB"
+      description: "Account management features"
+    transaction-processing:
+      color: "5319E7"
+      description: "Transaction processing features"
+    account-transfer:
+      color: "0075CA"
+      description: "Account transfer features"
+    interest-calculation:
+      color: "A2EEEF"
+      description: "Interest calculation features"
+
+# Auto-close Settings
+auto_close_on_merge: false  # Don't auto-close, require human review
+add_completion_comment: true
+
+# Branch Protection (informational - set in GitHub)
+protected_branches:
+  - "main"
+  - "production"
+
+# Pull Request Settings
+auto_create_pr: false  # Agents create branches but don't auto-PR
+pr_template: |
+  ## Description
+  Automated implementation by ADK agents
+
+  ## Issue
+  Closes #<issue_number>
+
+  ## Changes
+  - Generated code for feature
+  - Added corresponding tests
+  - All tests passing
+
+  ## Review Checklist
+  - [ ] Code follows project conventions
+  - [ ] Tests are comprehensive
+  - [ ] No security vulnerabilities
+  - [ ] Documentation updated if needed
+
+  **Note:** This PR was created by automated agents. Please review carefully before merging.
