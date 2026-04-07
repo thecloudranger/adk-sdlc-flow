@@ -83,10 +83,18 @@ pip install -r requirements.txt
 # 3. Configure credentials
 cp .env.example .env
 # Edit .env — set GITHUB_TOKEN, GITHUB_REPO, GOOGLE_API_KEY
+# Also set GIT_USER_NAME and GIT_USER_EMAIL (required on fresh clones — see note below)
 
 # 4. Build the banking app and verify tests pass
 cd banking-app && mvn clean test && cd ..
 ```
+
+> **New machine / fresh clone note:** The pipeline commits to the `banking-app` git repo.
+> On any machine where `git config user.name` is not already set you must either:
+> - Set `GIT_USER_NAME` and `GIT_USER_EMAIL` in your `.env` file *(recommended — the agent picks them up automatically)*, or
+> - Run once globally: `git config --global user.email "you@example.com" && git config --global user.name "Your Name"`
+>
+> The `GITHUB_TOKEN` in `.env` is also used for `git push` authentication, so no SSH key or credential helper is needed.
 
 ---
 
@@ -185,6 +193,22 @@ BANKING_APP_PATH=./banking-app
 ---
 
 ## Troubleshooting
+
+**`git commit failed: Author identity unknown`**
+The machine has no git identity configured. Two ways to fix:
+1. Add to `.env` (preferred — no global changes):
+   ```
+   GIT_USER_NAME=Your Name
+   GIT_USER_EMAIL=you@example.com
+   ```
+2. Or set globally once on the machine:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+
+**`git push` succeeds in logs but nothing appears on GitHub**
+The machine lacks git credentials. The pipeline uses `GITHUB_TOKEN` for push auth automatically — make sure both `GITHUB_TOKEN` and `GITHUB_REPO` are set in `.env`.
 
 **GitHub auth fails**
 - Verify `GITHUB_TOKEN` has `repo` scope

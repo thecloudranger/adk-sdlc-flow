@@ -259,6 +259,22 @@ class GitCommands:
 
         return self._run_command(["git", "remote", "add", name, remote_url])
 
+    def ensure_git_identity(self, name: str, email: str) -> None:
+        """
+        Configure git user.name and user.email locally if not already set.
+        Uses repo-level config (not --global) so it doesn't affect other repos.
+
+        Args:
+            name: Committer name (e.g. "SDLC Agent")
+            email: Committer email
+        """
+        current_name = self._run_command(["git", "config", "user.name"], check=False).get("stdout", "")
+        current_email = self._run_command(["git", "config", "user.email"], check=False).get("stdout", "")
+        if not current_name:
+            self._run_command(["git", "config", "user.name", name])
+        if not current_email:
+            self._run_command(["git", "config", "user.email", email])
+
     def configure_token_auth(self, github_token: str, repo_name: str) -> Dict[str, Any]:
         """
         Configure origin remote to use token-based HTTPS authentication.

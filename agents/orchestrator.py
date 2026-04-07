@@ -210,6 +210,11 @@ class SDLCOrchestrator:
             # Ensure .gitignore exists before committing
             self._ensure_gitignore_exists()
 
+            # Ensure git identity is set (required on fresh clones)
+            git_name = os.getenv("GIT_USER_NAME", "SDLC Agent")
+            git_email = os.getenv("GIT_USER_EMAIL", "sdlc-agent@noreply.github.com")
+            self.git.ensure_git_identity(git_name, git_email)
+
             # Only add source files, not build artifacts
             self.git.add_files(["src/", ".gitignore"])
 

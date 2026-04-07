@@ -1,5 +1,26 @@
 # Demo Quick Reference
 
+## New Machine Setup (once per machine)
+
+```bash
+# 1. Copy and fill in credentials
+cp .env.example .env
+# Required: GITHUB_TOKEN, GITHUB_REPO, GOOGLE_API_KEY
+# Required for commits: GIT_USER_NAME, GIT_USER_EMAIL
+#   e.g. GIT_USER_NAME=Demo User
+#        GIT_USER_EMAIL=demo@example.com
+# (These are set per-repo automatically — no global git config needed)
+
+# 2. Install dependencies
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+
+# 3. Verify the banking app builds
+cd banking-app && mvn test -q && cd ..
+```
+
+---
+
 ## Before Every Demo
 
 ```bash
