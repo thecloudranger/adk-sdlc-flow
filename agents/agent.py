@@ -291,8 +291,16 @@ def push_branch(feature_tag: str) -> dict:
     from agents.tools.git_commands import GitCommands
     git = GitCommands("./banking-app")
     branch = f"feature/{feature_tag}"
+    # Configure token-based HTTPS auth so push works without SSH keys
+    github_token = os.getenv("GITHUB_TOKEN", "")
+    github_repo = os.getenv("GITHUB_REPO", "")
+    if github_token and github_repo:
+        git.configure_token_auth(github_token, github_repo)
     result = git.push(branch=branch, set_upstream=True)
-    return {"success": result.get("success", False), "branch": branch}
+    if not result.get("success"):
+        stderr = result.get("stderr", "") or result.get("error", "")
+        return {"success": False, "branch": branch, "error": stderr}
+    return {"success": True, "branch": branch}
 
 
 git_ops_agent = Agent(

@@ -259,6 +259,23 @@ class GitCommands:
 
         return self._run_command(["git", "remote", "add", name, remote_url])
 
+    def configure_token_auth(self, github_token: str, repo_name: str) -> Dict[str, Any]:
+        """
+        Configure origin remote to use token-based HTTPS authentication.
+        This ensures git push works on machines without SSH keys or credential helpers.
+
+        Args:
+            github_token: GitHub personal access token
+            repo_name: Repository in 'owner/repo' format
+
+        Returns:
+            Command result
+        """
+        authenticated_url = f"https://{github_token}@github.com/{repo_name}.git"
+        # Remove existing origin, then add authenticated one
+        self._run_command(["git", "remote", "remove", "origin"], check=False)
+        return self._run_command(["git", "remote", "add", "origin", authenticated_url])
+
     def get_last_commit_message(self) -> str:
         """
         Get the last commit message.

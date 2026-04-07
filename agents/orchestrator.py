@@ -214,13 +214,27 @@ class SDLCOrchestrator:
             self.git.add_files(["src/", ".gitignore"])
 
             commit_msg = f"feat: {issue['title']}\n\nImplemented for issue #{issue_number}"
-            self.git.commit(commit_msg)
-            result["committed"] = True
+            commit_result = self.git.commit(commit_msg)
+            if not commit_result.get("success"):
+                stderr = commit_result.get("stderr", "") or commit_result.get("stdout", "")
+                if "nothing to commit" in stderr.lower() or "nothing to commit" in commit_result.get("stdout", "").lower():
+                    print("    ⚠️  Nothing new to commit (files may already be committed)")
+                else:
+                    raise Exception(f"git commit failed: {stderr}")
+            result["committed"] = commit_result.get("success", False)
 
             if self.auto_push:
                 print("    Pushing to remote...")
+                # Configure token-based auth so push works without SSH keys / credential helpers
+                github_token = os.getenv("GITHUB_TOKEN", "")
+                github_repo = os.getenv("GITHUB_REPO", "")
+                if github_token and github_repo:
+                    self.git.configure_token_auth(github_token, github_repo)
                 push_result = self.git.push(branch=branch_name, set_upstream=True)
                 result["pushed"] = push_result.get("success", False)
+                if not push_result.get("success"):
+                    stderr = push_result.get("stderr", "") or push_result.get("error", "")
+                    raise Exception(f"git push failed: {stderr}")
 
         # Update issue
         self.github_manager.add_progress_comment(
